@@ -1,0 +1,13 @@
+<launch>
+  <include file="$(find turtlebot3_gazebo)/launch/turtlebot3_house.launch">
+    <arg name="x_pos" value="-3.0"/>
+    <arg name="y_pos" value="1.0"/>
+    <arg name="z_pos" value="0.0"/>
+  </include>
+
+  <include file="$(find turtlebot3_slam)/launch/turtlebot3_slam.launch">
+    <arg name="slam_methods" value="gmapping"/>
+  </include>
+
+  <node pkg="but_proje" type="wall_follower.py" name="wall_follower_node" output="screen" />
+</launch>

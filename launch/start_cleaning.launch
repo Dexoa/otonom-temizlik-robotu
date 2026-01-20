@@ -1,0 +1,11 @@
+<launch>
+  <env name="TURTLEBOT3_MODEL" value="waffle_pi" />
+
+  <include file="$(find turtlebot3_gazebo)/launch/turtlebot3_house.launch" />
+
+  <include file="$(find turtlebot3_navigation)/launch/turtlebot3_navigation.launch">
+    <arg name="map_file" value="$(env HOME)/catkin_ws/src/temizlik_robotu/maps/evim_haritasi.yaml"/>
+  </include>
+
+  <node pkg="but_proje" type="cleaner.py" name="cleaner_node" output="screen" launch-prefix="bash -c 'sleep 10; $0 $@' " />
+</launch>
